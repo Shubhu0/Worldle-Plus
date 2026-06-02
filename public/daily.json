@@ -1,0 +1,12 @@
+{
+  "date": "2026-06-01",
+  "theme": "Daily mix",
+  "blurb": "A fresh spin around the globe.",
+  "modes": {
+    "flag": "Indonesia",
+    "silhouette": "Israel",
+    "language": "Urdu",
+    "food": "Biryani"
+  },
+  "source": "seeded"
+}

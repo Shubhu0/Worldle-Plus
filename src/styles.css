@@ -1,0 +1,198 @@
+/* ===== Worldle+ design system =====
+   Clean, minimal, Wordle-like restraint. Tokens are switched by data-attrs
+   on <html> so the theme can retheme the whole app live. */
+
+:root {
+  --mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font: "Hanken Grotesk", system-ui, sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --card-shadow: 0 1px 2px var(--shadow), 0 8px 24px -16px var(--shadow);
+  --card-border: 1px solid var(--border);
+  --maxw: 520px;
+  --step: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* ---- Fonts ---- */
+:root[data-font="grotesk"]   { --font: "Hanken Grotesk", system-ui, sans-serif; }
+:root[data-font="geometric"] { --font: "Poppins", system-ui, sans-serif; }
+:root[data-font="rounded"]   { --font: "Nunito", system-ui, sans-serif; }
+
+/* ---- Theme: light ---- */
+:root[data-theme="light"] {
+  --bg: oklch(0.985 0.003 255);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.965 0.004 255);
+  --text: oklch(0.23 0.012 260);
+  --muted: oklch(0.52 0.014 260);
+  --faint: oklch(0.72 0.012 260);
+  --border: oklch(0.9 0.006 260);
+  --shadow: rgba(22, 26, 45, 0.12);
+  --tile-empty: oklch(0.94 0.004 260);
+}
+
+/* ---- Theme: dark ---- */
+:root[data-theme="dark"] {
+  --bg: oklch(0.175 0.012 262);
+  --surface: oklch(0.225 0.014 262);
+  --surface-2: oklch(0.265 0.016 262);
+  --text: oklch(0.96 0.005 262);
+  --muted: oklch(0.68 0.012 262);
+  --faint: oklch(0.5 0.013 262);
+  --border: oklch(0.32 0.016 262);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --tile-empty: oklch(0.3 0.014 262);
+}
+
+/* ---- Accents ---- */
+:root[data-accent="green"]  { --accent: oklch(0.62 0.15 152); --accent-ink: #fff; }
+:root[data-accent="blue"]   { --accent: oklch(0.6 0.15 250);  --accent-ink: #fff; }
+:root[data-accent="amber"]  { --accent: oklch(0.74 0.15 72);  --accent-ink: oklch(0.28 0.05 72); }
+:root[data-accent="violet"] { --accent: oklch(0.58 0.17 300); --accent-ink: #fff; }
+:root { --accent-soft: color-mix(in oklch, var(--accent) 14%, transparent); }
+
+/* ---- Looks ---- */
+:root[data-look="minimal"] {
+  --radius: 10px; --radius-sm: 7px;
+  --card-shadow: none;
+  --card-border: 1px solid var(--border);
+}
+:root[data-look="soft"] {
+  --radius: 16px; --radius-sm: 11px;
+  --card-shadow: 0 1px 2px var(--shadow), 0 10px 30px -18px var(--shadow);
+  --card-border: 1px solid var(--border);
+}
+:root[data-look="bold"] {
+  --radius: 22px; --radius-sm: 14px;
+  --card-shadow: 0 2px 0 var(--border), 0 14px 34px -20px var(--shadow);
+  --card-border: 2px solid var(--border);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+button { font-family: inherit; cursor: pointer; }
+::selection { background: var(--accent-soft); }
+
+/* App scaffold */
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.shell {
+  width: 100%;
+  max-width: var(--maxw);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* Header */
+.hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--step) 10px;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.brand .globe {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid; place-items: center;
+  color: var(--accent-ink);
+  font-size: 15px;
+}
+.brand .plus { color: var(--accent); }
+.hdr-actions { display: flex; align-items: center; gap: 6px; }
+.icon-btn {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border: var(--card-border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  transition: background 0.15s, transform 0.1s;
+}
+.icon-btn:hover { background: var(--surface-2); }
+.icon-btn:active { transform: scale(0.94); }
+
+/* Generic card */
+.card {
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* Mono utility */
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+
+/* Bottom nav */
+.nav {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  max-width: var(--maxw);
+  display: flex;
+  background: color-mix(in oklch, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  gap: 4px;
+  z-index: 20;
+}
+.nav button {
+  flex: 1;
+  border: none;
+  background: none;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.15s, background 0.15s;
+}
+.nav button .ico { font-size: 19px; line-height: 1; }
+.nav button.active { color: var(--accent); }
+.nav button:hover { background: var(--surface-2); }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
