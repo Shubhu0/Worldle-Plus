@@ -1,0 +1,35 @@
+name: Daily puzzle
+
+on:
+  schedule:
+    - cron: "5 0 * * *" # 00:05 UTC daily (just after midnight-UTC rollover)
+  workflow_dispatch: {} # allow manual runs
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate today's lineup
+        run: node scripts/generate-daily.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/daily.json public/daily-archive.json
+          git diff --staged --quiet || git commit -m "chore: daily puzzle $(date -u +%F)"
+          git push
